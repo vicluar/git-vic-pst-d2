@@ -1,0 +1,8 @@
+workspace:
+  id: ec1b6d19-763f-448f-8af2-458aa798a8ea
+localResources:
+  collections:
+    - ../postman/collections/vass-may13
+cloudResources:
+  collections:
+    ../postman/collections/vass-may13: 53202965-26a1073c-2312-4879-b6b3-0b44a527de78

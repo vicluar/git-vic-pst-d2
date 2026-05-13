@@ -1,0 +1,16 @@
+$kind: collection
+description: |-
+  This collection provides a set of requests for interacting with a versioned REST API. It is organized around two main endpoints:
+
+  - **List API versions** (`GET /`) — Retrieves the full list of available API versions, giving consumers a quick overview of what versions are currently supported.
+  - **Show API version details** (`GET /v2`) — Returns detailed information about the v2 version of the API, including its features, status, and any relevant metadata.
+
+  Use this collection to explore and validate the API versioning layer, verify that version endpoints are responding correctly, and understand the capabilities exposed by each version. The `{{baseUrl}}` variable should be set in your active environment to point to the target API host.
+variables:
+  - key: baseUrl
+    value: /
+    secret: false
+  - key: password
+    secret: true
+  - key: passwrod
+    secret: true

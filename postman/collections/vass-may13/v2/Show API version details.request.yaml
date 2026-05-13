@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/v2"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200 or 203", function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 203]);
+      });
+
+      pm.test("Response time is less than 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type");
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      pm.test("Response body is an object", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.be.an("object");
+      });
+
+      pm.test("Response contains version object", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("version");
+          pm.expect(jsonData.version).to.be.an("object");
+      });
+
+      pm.test("Version has required fields", function () {
+          const jsonData = pm.response.json();
+          const version = jsonData.version;
+          pm.expect(version).to.have.property("id");
+          pm.expect(version).to.have.property("status");
+          pm.expect(version).to.have.property("links");
+      });
+
+      pm.test("Version id matches v2", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData.version.id).to.eql("v2.0");
+      });
+    language: text/javascript
+examples: ./.resources/Show API version details.resources/examples
+order: 1000

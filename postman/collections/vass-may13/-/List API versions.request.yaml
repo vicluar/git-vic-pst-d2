@@ -1,0 +1,43 @@
+$kind: http-request
+url: "{{baseUrl}}/"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is less than 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type");
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      pm.test("Response body is an object", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.be.an("object");
+      });
+
+      pm.test("Response contains versions array", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("versions");
+          pm.expect(jsonData.versions).to.be.an("array");
+      });
+
+      pm.test("Each version has required fields", function () {
+          const jsonData = pm.response.json();
+          jsonData.versions.forEach(function (version) {
+              pm.expect(version).to.have.property("id");
+              pm.expect(version).to.have.property("status");
+              pm.expect(version).to.have.property("links");
+          });
+      });
+    language: text/javascript
+examples: ./.resources/List API versions.resources/examples
+order: 1000
